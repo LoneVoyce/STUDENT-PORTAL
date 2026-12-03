@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:text="Hostel Booking"
+            android:textSize="22sp" android:textStyle="bold"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" />
+
+        <TextView android:text="Hostel Location"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Spinner android:id="@+id/spLocation"
+            android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <TextView android:text="Room Type" android:layout_marginTop="12dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Spinner android:id="@+id/spRoom"
+            android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <TextView android:text="Sharable?" android:layout_marginTop="12dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <RadioGroup android:id="@+id/rgShare" android:orientation="horizontal"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <RadioButton android:text="Sharable"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RadioButton android:text="Not sharable"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="24dp" />
+        </RadioGroup>
+
+        <EditText android:id="@+id/etStudentId" android:hint="Student ID No"
+            android:inputType="text" android:layout_marginTop="12dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <Button android:id="@+id/btnNext" android:text="Save and continue to payment"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" />
+    </LinearLayout>
+</ScrollView>

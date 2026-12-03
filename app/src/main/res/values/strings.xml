@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">DEKUTportal</string>
+
+    <string-array name="courses">
+        <item>BSc Computer Science</item>
+        <item>BSc Information Technology</item>
+        <item>BCom Accounting</item>
+        <item>BSc Nursing</item>
+        <item>BEd Arts</item>
+    </string-array>
+
+    <string-array name="departments">
+        <item>Computing</item>
+        <item>Business</item>
+        <item>Health Sciences</item>
+        <item>Education</item>
+    </string-array>
+
+    <string-array name="room_types">
+        <item>Bedsitter</item>
+        <item>1 Bedroom</item>
+        <item>2 Bedroom</item>
+    </string-array>
+
+    <string-array name="hostel_locations">
+        <item>North Campus Hostel</item>
+        <item>South Campus Hostel</item>
+        <item>Town Annex</item>
+    </string-array>
+</resources>

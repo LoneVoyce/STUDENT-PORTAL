@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="20dp">
+
+    <TextView android:text="Pay Fees via M-PESA"
+        android:textSize="22sp" android:textStyle="bold"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" />
+
+    <EditText android:id="@+id/etPhone" android:hint="M-PESA number (2547XXXXXXXX)"
+        android:inputType="phone"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <EditText android:id="@+id/etAmount" android:hint="Amount (Kshs), e.g. 1"
+        android:inputType="number"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <Button android:id="@+id/btnPay" android:text="Pay now"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="20dp" />
+
+    <TextView android:id="@+id/tvStatus" android:text=""
+        android:textSize="16sp" android:layout_marginTop="20dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>
