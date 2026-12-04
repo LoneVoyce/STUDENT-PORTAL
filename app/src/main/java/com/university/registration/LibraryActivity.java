@@ -7,8 +7,6 @@ import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.database.FirebaseDatabase;
 import java.util.Calendar;
-import java.util.HashMap;
-import java.util.Map;
 
 public class LibraryActivity extends AppCompatActivity {
 
@@ -50,15 +48,22 @@ public class LibraryActivity extends AppCompatActivity {
             Toast.makeText(this, "ISBN, Title and Student ID are required", Toast.LENGTH_SHORT).show();
             return;
         }
-        Map<String, Object> m = new HashMap<>();
-        m.put("isbn", etIsbn.getText().toString().trim());
-        m.put("author", etAuthor.getText().toString().trim());
-        m.put("title", etTitle.getText().toString().trim());
-        m.put("dateBorrowed", etBorrow.getText().toString());
-        m.put("dateReturn", etReturn.getText().toString());
-        m.put("studentId", sid);
 
-        FirebaseDatabase.getInstance().getReference("library").push().setValue(m);
+        // push().getKey() creates the unique key locally, no internet needed
+        String key = FirebaseDatabase.getInstance().getReference("library").push().getKey();
+
+        // 1. Save to the local SQLite database first (works offline)
+        DatabaseHelper db = DatabaseHelper.get(this);
+        db.saveLibrary(key,
+                etIsbn.getText().toString().trim(),
+                etAuthor.getText().toString().trim(),
+                etTitle.getText().toString().trim(),
+                etBorrow.getText().toString(),
+                etReturn.getText().toString(),
+                sid);
+
+        // 2. Push to Firebase (queued by Firebase if offline)
+        db.syncPending();
 
         Intent i = new Intent(this, HostelActivity.class);
         i.putExtra("idNo", sid);

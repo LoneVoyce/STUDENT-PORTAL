@@ -4,9 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.firebase.database.*;
-import java.util.HashMap;
-import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -36,6 +33,13 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ReportActivity.class)));
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Push anything saved earlier while offline
+        DatabaseHelper.get(this).syncPending();
+    }
+
     private void save() {
         String name = etName.getText().toString().trim();
         String id = etId.getText().toString().trim();
@@ -53,22 +57,15 @@ public class MainActivity extends AppCompatActivity {
         }
         String gender = ((RadioButton) findViewById(checked)).getText().toString();
 
-        Map<String, Object> data = new HashMap<>();
-        data.put("name", name);
-        data.put("idNo", id);
-        data.put("regNo", reg);
-        data.put("gender", gender);
-        data.put("course", spCourse.getSelectedItem().toString());
-        data.put("department", spDept.getSelectedItem().toString());
-        data.put("status", "PENDING_PAYMENT");
-        data.put("registeredAt", ServerValue.TIMESTAMP); // filled in by server on sync
+        // 1. Save to the local SQLite database first (works offline)
+        DatabaseHelper db = DatabaseHelper.get(this);
+        db.saveStudent(id, name, reg, gender,
+                spCourse.getSelectedItem().toString(),
+                spDept.getSelectedItem().toString(),
+                "PENDING_PAYMENT");
 
-        DatabaseReference ref = FirebaseDatabase.getInstance()
-                .getReference("students").child(id);
-
-        // Do NOT wait for the task: offline, it only completes after the server acks.
-        // The write is already queued locally, so we move on immediately.
-        ref.setValue(data);
+        // 2. Push to Firebase. Offline, Firebase queues it and syncs later.
+        db.syncPending();
 
         boolean online = NetUtil.isOnline(this);
         Toast.makeText(this, online

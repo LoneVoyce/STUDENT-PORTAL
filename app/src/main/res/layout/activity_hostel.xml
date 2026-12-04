@@ -1,42 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg"
+    android:orientation="vertical">
+
     <LinearLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="20dp">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="48dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="28dp">
 
-        <TextView android:text="Hostel Booking"
-            android:textSize="22sp" android:textStyle="bold"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp" />
+        <TextView
+            style="@style/UI.HeaderTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hostel Booking" />
 
-        <TextView android:text="Hostel Location"
-            android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <Spinner android:id="@+id/spLocation"
-            android:layout_width="match_parent" android:layout_height="48dp" />
-
-        <TextView android:text="Room Type" android:layout_marginTop="12dp"
-            android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <Spinner android:id="@+id/spRoom"
-            android:layout_width="match_parent" android:layout_height="48dp" />
-
-        <TextView android:text="Sharable?" android:layout_marginTop="12dp"
-            android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <RadioGroup android:id="@+id/rgShare" android:orientation="horizontal"
-            android:layout_width="match_parent" android:layout_height="wrap_content">
-            <RadioButton android:text="Sharable"
-                android:layout_width="wrap_content" android:layout_height="wrap_content" />
-            <RadioButton android:text="Not sharable"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginStart="24dp" />
-        </RadioGroup>
-
-        <EditText android:id="@+id/etStudentId" android:hint="Student ID No"
-            android:inputType="text" android:layout_marginTop="12dp"
-            android:layout_width="match_parent" android:layout_height="wrap_content" />
-
-        <Button android:id="@+id/btnNext" android:text="Save and continue to payment"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="20dp" />
+        <TextView
+            style="@style/UI.HeaderSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Choose your location and room preferences" />
     </LinearLayout>
-</ScrollView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:padding="16dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface_card"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/UI.FieldLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:text="HOSTEL LOCATION" />
+
+                <Spinner
+                    android:id="@+id/spLocation"
+                    style="@style/UI.Spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp" />
+
+                <TextView
+                    style="@style/UI.FieldLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="ROOM TYPE" />
+
+                <Spinner
+                    android:id="@+id/spRoom"
+                    style="@style/UI.Spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp" />
+
+                <TextView
+                    style="@style/UI.FieldLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="SHARING" />
+
+                <RadioGroup
+                    android:id="@+id/rgShare"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbSharable"
+                        style="@style/UI.Radio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sharable" />
+
+                    <RadioButton
+                        android:id="@+id/rbNotSharable"
+                        style="@style/UI.Radio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:text="Not sharable" />
+                </RadioGroup>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Student ID No">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etStudentId"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_card"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNext"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Save and continue to payment"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            app:backgroundTint="@color/brand_primary"
+            app:cornerRadius="12dp" />
+    </LinearLayout>
+</LinearLayout>

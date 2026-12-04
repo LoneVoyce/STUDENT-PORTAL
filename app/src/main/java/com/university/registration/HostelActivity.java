@@ -4,9 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.firebase.database.FirebaseDatabase;
-import java.util.HashMap;
-import java.util.Map;
 
 public class HostelActivity extends AppCompatActivity {
 
@@ -42,13 +39,17 @@ public class HostelActivity extends AppCompatActivity {
             Toast.makeText(this, "Student ID and sharing option required", Toast.LENGTH_SHORT).show();
             return;
         }
-        Map<String, Object> m = new HashMap<>();
-        m.put("location", spLocation.getSelectedItem().toString());
-        m.put("roomType", spRoom.getSelectedItem().toString());
-        m.put("sharable", ((RadioButton) findViewById(checked)).getText().toString());
-        m.put("studentId", sid);
 
-        FirebaseDatabase.getInstance().getReference("hostels").child(sid).setValue(m);
+        String location = spLocation.getSelectedItem().toString();
+        String roomType = spRoom.getSelectedItem().toString();
+        String sharable = ((RadioButton) findViewById(checked)).getText().toString();
+
+        // 1. Save to the local SQLite database first (works offline)
+        DatabaseHelper db = DatabaseHelper.get(this);
+        db.saveHostel(sid, location, roomType, sharable);
+
+        // 2. Push to Firebase (queued by Firebase if offline)
+        db.syncPending();
 
         Intent i = new Intent(this, PaymentActivity.class);
         i.putExtra("idNo", sid);

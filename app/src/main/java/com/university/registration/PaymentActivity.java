@@ -5,9 +5,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
-import com.google.firebase.database.FirebaseDatabase;
-import java.util.HashMap;
-import java.util.Map;
 
 public class PaymentActivity extends AppCompatActivity {
 
@@ -81,16 +78,15 @@ public class PaymentActivity extends AppCompatActivity {
     }
 
     private void onPaid(String phone, int amount, String checkoutId) {
-        Map<String, Object> pay = new HashMap<>();
-        pay.put("phone", phone);
-        pay.put("amount", amount);
-        pay.put("checkoutRequestId", checkoutId);
-        pay.put("status", "SUCCESS");
-        FirebaseDatabase db = FirebaseDatabase.getInstance();
-        db.getReference("payments").child(idNo).setValue(pay);
+        DatabaseHelper db = DatabaseHelper.get(this);
 
-        // Registration is confirmed ONLY here, after payment succeeds
-        db.getReference("students").child(idNo).child("status").setValue("CONFIRMED");
+        // Save payment locally, then confirm the registration.
+        // Registration is confirmed ONLY here, after payment succeeds.
+        db.savePayment(idNo, phone, amount, checkoutId, "SUCCESS");
+        db.updateStudentStatus(idNo, "CONFIRMED");
+
+        // Push both changes to Firebase
+        db.syncPending();
 
         ui.post(() -> {
             tvStatus.setText("Payment received. Registration CONFIRMED!");

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#0F4C81</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_on_primary_muted">#CFE0F1</color>
+    <color name="surface_bg">#F4F6FA</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#1B2430</color>
+    <color name="text_secondary">#5F6B7A</color>
+    <color name="outline">#C9D1DC</color>
+    <color name="mpesa_green">#2E9E48</color>
+</resources>

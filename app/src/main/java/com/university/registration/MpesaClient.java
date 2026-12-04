@@ -9,7 +9,7 @@ import java.util.Locale;
 
 public class MpesaClient {
 
-    // ---- FILL THESE IN ----
+
     static final String CONSUMER_KEY = "q9k9kJBphAOTzofHMOCbJ2BmgNP0Jdzqt0u2nmrA2BnUCJoW";
     static final String CONSUMER_SECRET = "ZRvoUsVLNoGsEiDfwo6vYXafT5E03jr3ik6xnqGeMffJkGxXDEixPG39AOnSKZGq";
     static final String SHORTCODE = "174379";           // sandbox
